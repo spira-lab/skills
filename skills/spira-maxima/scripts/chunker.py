@@ -7,7 +7,7 @@
 #   fallback 4.0-5.2 SPS  (only when no grouping lands in the target)
 #   ceiling  5.2 SPS      (never exceeded; above this Omni cuts lines off or rewrites them)
 # Chunks under 4.0 are allowed only as a last resort and are flagged (silence risk).
-#   --model omni      gemini-omni-flash-1.1 clips of 4/6/8/10 s (the default and only model)
+#   --model omni      gemini-omni-flash-1.2 clips of 4/6/8/10 s (the default and only model)
 #
 # Syllables are counted by rules built into this file: no dictionary, no installs,
 # plain Python 3. Copy this one file anywhere. Numbers and % are read out as words,
@@ -21,9 +21,9 @@ from functools import lru_cache
 TARGET = (4.7, 5.0)
 FALLBACK = (4.0, 5.2)
 CEILING = 5.2
-# Listed Spira credits per clip at 1080p (spira ai models get <id>, 2026-10-20).
+# Base Spira credits per clip at 1080p: 5.5 per second (spira ai models get <id>, 2026-12-10).
 MODELS = {
-    'omni': {4: 41, 6: 54, 8: 68, 10: 81},                  # gemini-omni-flash-1.1
+    'omni': {4: 22, 6: 33, 8: 44, 10: 55},                  # gemini-omni-flash-1.2
 }
 CLIPS = MODELS['omni']
 MID = sum(TARGET) / 2
