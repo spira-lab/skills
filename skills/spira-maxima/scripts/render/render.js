@@ -31,7 +31,7 @@ const { renderChunks } = require('./local');
 const { intraCopies, probe, clipFpsWarnings } = require('./intra');
 const crypto = require('crypto');
 
-// The rate of Omni (gemini-omni-flash-1.1) clips. Switching or adding a video model means checking its output rate against this.
+// The rate of Omni (gemini-omni-flash-1.2) clips. Switching or adding a video model means checking its output rate against this.
 const FPS = 24;
 
 const OTHER_BED_LUFS = -26;
