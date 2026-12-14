@@ -41,6 +41,7 @@ npx skills add spira-lab/skills --skill spira-maxima -a claude-code
 | `spira-bg-removal` | Removes the background from a video and replaces it with a colour or transparency. |
 | `spira-edit-image` | Edits one or more images as a written prompt describes. |
 | `spira-image-tools` | Enhances, crops to a social size, compresses or converts an image. |
+| `spira-social` | Drafts, publishes and manages posts on the user's connected social accounts (X, TikTok, LinkedIn and more), asking before anything goes public. |
 | `spira-media-downloader` | Downloads a TikTok, YouTube, Instagram, X or Facebook video, or its cover image. |
 
 Every skill except `spira-maxima` and `spira-vibe-edit` drives Spira's hosted
