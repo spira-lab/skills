@@ -44,7 +44,7 @@ Keep each step’s request in `spira/spira-reskit/<step>.json` (create the folde
    - `spira tools reskit replace-model --input @spira/spira-reskit/replace-model.json --json`
 
    If the price changed, the call is refused with the new price; show it to the user, and only after they agree again, retry with the new `quotedCredits`. Never start the same request twice.
-5. **Follow it.** Run `spira tools wait <flowId> --json` with the returned flowId, again and again, until the status is COMPLETED or FAILED. Each call returns after a while with the current status; that is normal, call it again. `spira tools status <flowId>` reads it without waiting.
+5. **Follow it.** Run `spira tools status <flowId> --wait --json` with the returned flowId. It blocks until the run finishes, then prints the result, so run it once. If it ends with TIMEOUT, run it again with the same flowId; `spira tools status <flowId>` reads the current state without waiting.
 6. On COMPLETED, give the user every result link and the credits charged. On FAILED, tell them the error and that they were not charged; retrying is done on Re-skit’s page in the Spira web app.
 
 ## Fields per mode
