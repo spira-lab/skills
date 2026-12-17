@@ -37,6 +37,10 @@ Either/or: give exactly one field of each group.
 - `avatarPresetId` or `customImageUrl`
 - `script` or `audioUrl`
 
+## Notes
+
+- A failed voice clone comes back as `JOB_FAILED: "The working voice clone failed or was cancelled."`, with the credits refunded. Repeating the run with the same voice fails the same way, so choose another voice rather than retrying.
+
 ## How to run it
 
 Keep the request in one JSON file, `spira/spira-ai-avatar/request.json` (create the folder in the current directory), and pass it as `--input @spira/spira-ai-avatar/request.json`. A request with only simple values can use `--set field=value` instead, once per field.

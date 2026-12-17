@@ -14,7 +14,7 @@ allowed-tools: Bash, Read, Write
 
 A podcast video on the set of the show the user picks: one host reads a script, or two hosts act out a dialogue.
 
-**Price.** Priced by the length of the script; a duo show also by its number of turns and camera style. Credits are reserved when the run starts and settled on the finished media; a run that produces nothing is not charged.
+**Price.** Priced by the length of the script; a duo show also by its number of turns and camera style. The quote assumes English speech speed: a Chinese, Japanese or Korean script speaks about 2.5 times longer per character, and a duo show is charged for the audio it actually speaks, so tell the user the charge can be well above the quote. Credits are reserved when the run starts and settled on the finished media; a run that produces nothing is not charged.
 
 ## Before you start
 

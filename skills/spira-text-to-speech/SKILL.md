@@ -14,7 +14,7 @@ allowed-tools: Bash, Read, Write
 
 A voice-over read from a script in the voice the user picks.
 
-**Price.** Priced by the length of the script; expressive mode costs more than stable. Credits are reserved when the run starts and settled on the finished media; a run that produces nothing is not charged.
+**Price.** Priced by the length of the script; stable and expressive cost the same. Credits are reserved when the run starts and settled on the finished media; a run that produces nothing is not charged.
 
 ## Before you start
 
@@ -25,8 +25,8 @@ Run `spira auth whoami`. If it fails, ask the user to run `spira auth login` (in
 | Field | Needed | Type | Moves the price | What it is | Where it comes from |
 | --- | --- | --- | --- | --- | --- |
 | `text` | yes | text | yes | The script to read aloud, 50 to 1500 characters. Ask the user for it. | Ask the user, or draft it from the conversation. |
-| `voicePresetId` | yes | text | yes | A voice id from `spira tools pick voices`. Ask the user which voice. | a voice to read the script: `spira tools pick voices`. |
-| `qualityMode` | no | one of `stable`, `expressive` | yes | stable (default) is faster and cheaper; expressive is more natural and costs more. | Ask the user, or draft it from the conversation. |
+| `voicePresetId` | yes | text | yes | A voice id from `spira tools pick voices --tool text-to-speech`. Ask the user which voice. | a voice to read the script: `spira tools pick voices --tool text-to-speech`. |
+| `qualityMode` | no | one of `stable`, `expressive` | yes | stable (default) is faster; expressive is more natural. Both cost the same. | Ask the user, or draft it from the conversation. |
 
 ## How to run it
 
