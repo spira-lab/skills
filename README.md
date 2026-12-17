@@ -33,7 +33,7 @@ npx skills add spira-lab/skills --skill spira-maxima -a claude-code
 | `spira-ai-podcast` | A podcast video on the set of the show the user picks: one host reads a script, or two hosts act out a dialogue. |
 | `spira-restyle-video` | The same video redrawn in a chosen visual look, keeping its motion and timing. |
 | `spira-video-variations` | Several visually distinct edits of one video, each a separate file, for posting the same clip more than once. |
-| `spira-reskit` | Recreates a short reference video with the user's own presenter and product, or swaps the product, person or background in it. |
+| `spira-video-cloner` | Recreates a short reference video with the user's own presenter and product, or swaps the product, person or background in it. |
 | `spira-ai-clips` | Cuts a long talking video into short clips, with the user choosing the subjects half-way. |
 | `spira-url-to-video` | A product ad video from a product page link, with a presenter or as a voice-over over product stills. |
 | `spira-text-to-video` | Turns a written prompt into a video clip. |

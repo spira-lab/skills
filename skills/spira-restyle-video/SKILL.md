@@ -28,7 +28,7 @@ Run `spira auth whoami`. If it fails, ask the user to run `spira auth login` (in
 | `resolution` | no | one of `720p`, `1080p`, `4k` | yes | 720p (default), 1080p or 4k. Higher costs more. | Ask the user, or draft it from the conversation. |
 | `sourceVideoUrl` | yes | URL | no | The video to restyle: the url from `spira assets upload <file>` or `spira tools import <url>`. | the video to restyle: `spira assets upload <file>` for a local file, `spira tools import <url>` for a link to a video page or file (a video, up to 120 seconds). |
 | `presetId` | yes | text | no | The look to apply, by id from `spira tools pick restyle-presets`. Ask the user which one when the request does not say. | a restyle look: `spira tools pick restyle-presets`. |
-| `aspectRatio` | no | one of `16:9`, `9:16` | no | Output frame: 9:16 for a portrait source, 16:9 for a landscape one (read the width and height from `spira tools probe <url>`). Default 9:16. | The command named in "What it is". |
+| `aspectRatio` | no | one of `16:9`, `9:16` | no | Output frame: 9:16 for a portrait source, 16:9 for a landscape one. `spira tools probe <url>` gives only the length and size, so ask the user which when it is not clear. Default 9:16. | Ask the user, or draft it from the conversation. |
 
 ## How to run it
 

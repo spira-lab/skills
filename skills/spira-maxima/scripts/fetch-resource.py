@@ -30,7 +30,7 @@ def main():
     if len(sys.argv) != 3:
         sys.exit(__doc__.split("\n\n")[2])
     rel, dest = sys.argv[1].lstrip("./"), sys.argv[2]
-    files = json.load(open(os.path.join(ASSETS, "resources.json")))["files"]
+    files = json.load(open(os.path.join(ASSETS, "resources.json"), encoding="utf-8"))["files"]
     entry = files.get(rel)
     if entry is None:
         near = [k for k in files if os.path.basename(k).split("_")[0] == os.path.basename(rel).split("_")[0]][:3]

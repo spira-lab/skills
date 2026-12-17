@@ -36,7 +36,7 @@ Every step answers with the whole `draft`: product, settings, script options, ch
    Show the user the product’s title, description and images, and save corrections with `draft` (below).
 3. **Script.** Writing script options is charged; tell the user before running `spira tools url-to-video scripts --set flowId=<flowId> --json` (`refreshAngles=true` writes a fresh set from new angles). Show the options in `draft.scripts`, and save the chosen one (or the user’s own) with `draft`: `patch.script` and `patch.scriptTitle`.
 4. **Presenter and templates.** Save them with `draft`:
-   - UGC: `patch.selectedAvatars`, up to 3 of `{ "avatarPresetId", "voice" }`, from `spira tools pick avatars --json` (use each avatar’s `defaultVoice`, or a voice from `spira tools pick voices --tool url-to-video --json`). Show the user a few and use the ones they pick. Product Video needs none.
+   - UGC: `patch.selectedAvatars`, up to 3 of `{ "avatarPresetId", "voice" }`, from `spira tools pick avatars --json` (use each avatar’s `defaultVoice` as its `voice`). Show the user a few and use the ones they pick. Product Video needs none.
    - `patch.templateIds`: one or more of `product-demo-video`, `full-product-demo`, `talking-head-flash-cards`, `still-shots-broll`, `editorial`, `split-screen`, `reaction-broll` for UGC, or `campaign-collage` for Product Video.
 5. **Storyboard (optional, charged).** `spira tools url-to-video storyboard --set flowId=<flowId> --json` plans the shots for the saved script. Only when the user wants it; tell them it is charged first.
 6. **Price the production.** `spira tools url-to-video estimate --set flowId=<flowId> --json`. Show the user the `credits` and whether their balance covers them (`sufficient`). If it refuses, it says what the draft still lacks; fill that and estimate again. Nothing is charged.
@@ -48,17 +48,22 @@ Every step answers with the whole `draft`: product, settings, script options, ch
 
 ## draft
 
-`spira tools url-to-video draft --input @spira/spira-url-to-video/draft.json --json` saves edits to a run that is a draft or failed. The request is `{ "flowId", "patch": { … } }`; send only the fields that change. `patch` takes:
+`spira tools url-to-video draft --input @spira/spira-url-to-video/draft.json --json` saves edits to a run that is a draft or failed. The request is `{ "flowId", "patch": { … } }` (plus an optional `title` for the run); send only the fields that change. `patch` takes:
 
 | Field | What it is |
 | --- | --- |
-| `product` | The whole product: `url`, `title`, `description`, `imageUrls`, `videoUrls`, `imageSelected`, `videoSelected`, and optional `shortInfo`, `features`, `price`, `promotionalDetails`, `brandInfo`, `logoUrl`. Start from `draft.product` and change only what the user asks. |
+| `url` | The product page link, on its own. |
+| `product` | The whole product, replacing the stored one. See below before sending it. |
 | `settings` | The settings from step 1, all of them. |
 | `script` / `scriptTitle` | The chosen script and its title. |
 | `selectedAvatars` | Presenters, from step 4. |
 | `templateIds` | Templates, from step 4. |
 | `storyboardId` | `avatar-led`, `product-forward` or `picture-in-picture`. |
 | `videoType` | `ugc` or `product-video`. |
-| `voiceId` | The voice-over, for Product Video, from `spira tools pick voices --tool url-to-video --json`. |
+| `voiceId` | The voice-over, for Product Video. Leave it out for the default narration voice of the run’s language; for another one, pick from `spira tools pick voices --tool text-to-speech --json`. |
+
+A `product` patch replaces the stored product wholesale, so it needs all seven required fields: `url`, `title`, `description`, `imageUrls`, `videoUrls`, `imageSelected`, `videoSelected` — plus the optional `shortInfo`, `features`, `price`, `promotionalDetails`, `brandInfo` and `logoUrl` when the user has them. `read` answers a shortened copy (8 images, and no `url`, `videoUrls`, `videoSelected`, `logoUrl`, `brandInfo` or `promotionalDetails`), so build the product from `scrape`, `use-product` or what the user gave — never from `draft.product` alone, or those fields are dropped. To change the product, prefer `scrape` or `use-product`.
+
+Changing the product’s words (`title`, `shortInfo`, `description`, `features`, `brandInfo`) or switching `videoType` clears the chosen `script` and `scriptTitle` (and a `targetAudience` the server suggested, not one the user set), and drops the generated scripts: write or save them again after such an edit. Images, logo and templates keep them.
 
 Runs started here also appear in URL to Video’s History on the Spira web app.
