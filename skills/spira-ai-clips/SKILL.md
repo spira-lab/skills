@@ -6,6 +6,8 @@ description: |
   NOT for: making a new short from a topic or script (use spira-ai-shorts), or another Spira tool (each has its own spira-* skill).
 argument-hint: "[the long video link or file, and the clip length]"
 allowed-tools: Bash, Read, Write
+license: MIT
+metadata: {"author": "spira-lab", "version": "1.0.0", "homepage": "https://spira.ai", "openclaw": {"homepage": "https://spira.ai", "requires": {"bins": ["spira"]}, "install": [{"id": "npm", "kind": "node", "package": "@spira-lab/cli", "bins": ["spira"], "label": "Install the Spira CLI (npm)"}]} }
 ---
 
 # AI Clips

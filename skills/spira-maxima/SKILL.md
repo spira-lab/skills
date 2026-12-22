@@ -6,6 +6,8 @@ description: |
   NOT for: changing a video that already exists (use spira-vibe-edit), or a one-off image/clip generation (use spira ai jobs directly).
 argument-hint: "[script, brief or idea] [duration in seconds] [reference video URL or path]"
 allowed-tools: Bash, Read, Write, Edit
+license: MIT
+metadata: {"author": "spira-lab", "version": "1.0.0", "homepage": "https://spira.ai", "openclaw": {"homepage": "https://spira.ai", "requires": {"bins": ["spira"]}, "install": [{"id": "npm", "kind": "node", "package": "@spira-lab/cli", "bins": ["spira"], "label": "Install the Spira CLI (npm)"}]} }
 ---
 
 # Spira Maxima (local)

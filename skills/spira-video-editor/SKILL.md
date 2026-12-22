@@ -1,6 +1,8 @@
 ---
 name: spira-video-editor
 description: Review and edit a video with the user through the Spira local video editor. Use when the user wants to open a video (a local file or a finished Spira agent job) in the Spira editor, leave comments on it in the browser, and have you make those changes. Requires the `spira` CLI.
+license: MIT
+metadata: {"author": "spira-lab", "version": "1.0.0", "homepage": "https://spira.ai", "openclaw": {"homepage": "https://spira.ai", "requires": {"bins": ["spira"]}, "install": [{"id": "npm", "kind": "node", "package": "@spira-lab/cli", "bins": ["spira"], "label": "Install the Spira CLI (npm)"}]} }
 ---
 
 # Spira video editor

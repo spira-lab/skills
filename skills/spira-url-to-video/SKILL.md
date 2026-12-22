@@ -6,6 +6,8 @@ description: |
   NOT for: a video from a topic (use spira-topic-video), or another Spira tool (each has its own spira-* skill).
 argument-hint: "[the product page link, and the kind of video]"
 allowed-tools: Bash, Read, Write
+license: MIT
+metadata: {"author": "spira-lab", "version": "1.0.0", "homepage": "https://spira.ai", "openclaw": {"homepage": "https://spira.ai", "requires": {"bins": ["spira"]}, "install": [{"id": "npm", "kind": "node", "package": "@spira-lab/cli", "bins": ["spira"], "label": "Install the Spira CLI (npm)"}]} }
 ---
 
 # URL to Video

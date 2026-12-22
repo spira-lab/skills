@@ -6,6 +6,8 @@ description: |
   NOT for: editing a video the user made (use spira-vibe-edit), or another Spira tool (each has its own spira-* skill).
 argument-hint: "[the reference video link or file, and what to put in it]"
 allowed-tools: Bash, Read, Write
+license: MIT
+metadata: {"author": "spira-lab", "version": "1.0.0", "homepage": "https://spira.ai", "openclaw": {"homepage": "https://spira.ai", "requires": {"bins": ["spira"]}, "install": [{"id": "npm", "kind": "node", "package": "@spira-lab/cli", "bins": ["spira"], "label": "Install the Spira CLI (npm)"}]} }
 ---
 
 # Re-skit

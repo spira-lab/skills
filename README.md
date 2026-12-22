@@ -16,6 +16,13 @@ Install one skill for Claude Code only:
 npx skills add spira-lab/skills --skill spira-maxima -a claude-code
 ```
 
+Or add the whole set as a Claude Code plugin:
+
+```
+/plugin marketplace add spira-lab/skills
+/plugin install spira-skills@spira-lab
+```
+
 ## Skills
 
 | Skill | What it does |
@@ -62,3 +69,7 @@ there; nothing is written to the system temp folder or your home directory.
 - `spira-maxima` and `spira-vibe-edit` additionally need `ffmpeg` (with libvpx),
   `node`, `python3` with `openai-whisper`, and a local Chrome/Chromium;
   `yt-dlp` only when starting from a reference video URL.
+
+## License
+
+[MIT](LICENSE)

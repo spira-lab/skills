@@ -6,6 +6,8 @@ description: |
   NOT for: making the video or image itself (use spira-maxima or spira ai jobs), or Spira's internal account pool.
 argument-hint: "[what to post, and where]"
 allowed-tools: Bash, Read
+license: MIT
+metadata: {"author": "spira-lab", "version": "1.0.0", "homepage": "https://spira.ai", "openclaw": {"homepage": "https://spira.ai", "requires": {"bins": ["spira"]}, "install": [{"id": "npm", "kind": "node", "package": "@spira-lab/cli", "bins": ["spira"], "label": "Install the Spira CLI (npm)"}]} }
 ---
 
 # Spira Social
