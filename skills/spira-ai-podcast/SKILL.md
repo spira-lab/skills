@@ -14,7 +14,7 @@ allowed-tools: Bash, Read, Write
 
 A podcast video on the set of the show the user picks: one host reads a script, or two hosts act out a dialogue.
 
-**Price.** Priced by the length of the script; a duo show also by its number of turns and camera style. Credits are reserved when the run starts and settled on the finished media; a run that produces nothing is not charged.
+**Price.** Priced by the length of the script; a duo show also by its number of turns and camera style. The quote already allows for the slower speech of Chinese, Japanese and Korean scripts, but a duo show is charged for the audio it actually speaks, so the charge can land somewhat above or below the quote. Credits are reserved when the run starts and settled on the finished media; a run that produces nothing is not charged.
 
 ## Before you start
 
@@ -29,6 +29,7 @@ Run `spira auth whoami`. If it fails, ask the user to run `spira auth login` (in
 | `turns` | either/or | list of object { speaker: one of `left`, `right`; text: text; camera?: one of `wide`, `closeup` } | yes | Duo shows only: the dialogue, 2 to 20 turns in order. speaker is the host on the left or right; text is at most 280 characters; camera (wide or closeup) is optional and needs a show that supportsCloseups. All turns together run 15 to 2000 characters; their length and count set the price. | Ask the user, or draft it from the conversation. |
 | `cameraStyle` | no | one of `talk-show`, `two-shots` | yes | Duo shows only: talk-show cuts between close-ups and needs a show that supportsCloseups; two-shots keeps both hosts in one wide frame. Absent uses talk-show when the show supportsCloseups, else two-shots. It changes the price. | Ask the user, or draft it from the conversation. |
 | `aspectRatio` | yes | one of `9:16`, `16:9`, `1:1` | no | Frame shape. Use one the chosen show lists in aspectRatios from `spira tools pick podcast-shows`; duo shows are 16:9. | The command named in "What it is". |
+| `voice` | no | text | no | Single-host shows only: the host's voice, from `spira tools pick voices --tool ai-avatar`. Required when the show has no defaultVoice in `spira tools pick podcast-shows`; absent uses that default. | The command named in "What it is". |
 | `voiceLeftPresetId` | no | text | no | Duo shows only: the left host's voice, from `spira tools pick voices --tool text-to-speech`. Absent uses the show's default. | the left host’s voice: `spira tools pick voices`. |
 | `voiceRightPresetId` | no | text | no | Duo shows only: the right host's voice, from `spira tools pick voices --tool text-to-speech`. Absent uses the show's default. | the right host’s voice: `spira tools pick voices`. |
 | `turnGapSeconds` | no | number 0.25–1.5 | no | Duo shows only: the pause between turns, 0.25 to 1.5 seconds. Default 0.25. | Ask the user, or draft it from the conversation. |

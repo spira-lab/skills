@@ -32,6 +32,10 @@ Run `spira auth whoami`. If it fails, ask the user to run `spira auth login` (in
 | `mode` | no | text | yes | One of the model's modes from `spira tools pick models --tool text-to-video`. Absent uses the model default. | The command named in "What it is". |
 | `sound` | no | true / false | yes | Generate a soundtrack with the video, on models that can. | Ask the user, or draft it from the conversation. |
 
+## Notes
+
+- On kling-3.0, `sound` is on when the request leaves it out, and a clip with a soundtrack costs about half as much again (a 3-second clip quotes 33 credits with sound, 22 without). Send `sound: false` for a silent clip, and tell the user the price difference when they have not said whether they want sound.
+
 ## How to run it
 
 Keep the request in one JSON file, `spira/spira-text-to-video/request.json` (create the folder in the current directory), and pass it as `--input @spira/spira-text-to-video/request.json`. A request with only simple values can use `--set field=value` instead, once per field.

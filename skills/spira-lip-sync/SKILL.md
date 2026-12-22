@@ -14,7 +14,7 @@ allowed-tools: Bash, Read, Write
 
 Makes a photo of a person speak a script or lip-sync to a recording.
 
-**Price.** Priced per second of speech: the script length, or the measured length of the recording. A failed generation is not charged.
+**Price.** Priced per second of speech. A script is quoted at about 12 characters per second and the charge settles on the delivered video, which is usually shorter (often about a third less); a recording is priced on its measured length. A failed generation is not charged.
 
 ## Before you start
 

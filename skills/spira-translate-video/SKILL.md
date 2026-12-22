@@ -31,6 +31,11 @@ Run `spira auth whoami`. If it fails, ask the user to run `spira auth login` (in
 | `sizeMB` | no | number | no | The size of the source file in megabytes, from `spira tools probe <url>` on the video’s URL. | the source file’s size: `spira tools probe <url>`. |
 | `sourceFileName` | no | text | no | Optional source file name, used only to title the run. | Ask the user, or draft it from the conversation. |
 
+## Notes
+
+- Keep the source clip small. The length of the source is the most common reason this run fails, and a failed run still costs the user the wait.
+- A `create` that ends in `NETWORK_FAILED` may still have been accepted and reserved credits. Check `spira credits balance` before running it again, so one translation is not paid for twice.
+
 ## How to run it
 
 Keep the request in one JSON file, `spira/spira-translate-video/request.json` (create the folder in the current directory), and pass it as `--input @spira/spira-translate-video/request.json`. A request with only simple values can use `--set field=value` instead, once per field.

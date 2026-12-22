@@ -10,7 +10,7 @@
         "name": "spira",
         "check": "spira auth whoami && spira help tools ai-clips",
         "install": "npm install -g @spira-lab/cli && spira auth login",
-        "note": "a CLI version with `spira tools`"
+        "note": "CLI 0.0.44 or later (older versions drop flow-step input)"
       }
     ]
   },

@@ -7,7 +7,7 @@
     "cli": [
       {
         "name": "spira",
-        "check": "spira auth whoami && spira help skill",
+        "check": "spira auth whoami && spira help skill read",
         "install": "npm install -g @spira-lab/cli && spira auth login",
         "note": "a CLI version with `spira social submissions update/delete/metrics` and `spira skill read`"
       }

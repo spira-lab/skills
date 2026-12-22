@@ -14,7 +14,7 @@ allowed-tools: Bash, Read, Write
 
 A deck of social slides — a hook slide plus content slides — written and rendered as images from one brief.
 
-**Price.** Priced per slide, so a hook that promises more items costs more. Credits are reserved when the run starts and settled on the finished media; a run that produces nothing is not charged.
+**Price.** Mostly a fixed allowance for writing the slides, plus a small charge per rendered slide, so the slide count barely moves the quote. The charge settles on the text actually written and is often well under the quote. Credits are reserved when the run starts and settled on the finished media; a run that produces nothing is not charged.
 
 ## Before you start
 

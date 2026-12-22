@@ -258,17 +258,17 @@ def main():
     ed = pathlib.Path(a.editable).resolve()
     name = ed.stem
     mat = ed.parent / "materials" / name
-    timed = json.loads((mat / "timings.json").read_text())["words"]
-    script = (mat / "script.txt").read_text()
+    timed = json.loads((mat / "timings.json").read_text(encoding="utf-8"))["words"]
+    script = (mat / "script.txt").read_text(encoding="utf-8")
     words = align(script_words(script), timed)
     # A heavy caption face runs about 0.55 em per half-width character across the 700 px block.
     line = a.max_chars or int(700 / (a.size * 0.55))
     groups = phrases(words, line)
     markup, css = build(groups, a.style, a.top, a.size, a.color, a.hl)
-    text = ed.read_text()
+    text = ed.read_text(encoding="utf-8")
     text = replace_block(text, "/* captions:start", "/* captions:end */", css, "/* ---------- Video content styles go below ---------- */", before=False)
     text = replace_block(text, "<!-- captions:start", "<!-- captions:end -->", markup, "<!-- ---------- Guide layers")
-    ed.write_text(text)
+    ed.write_text(text, encoding="utf-8")
     print(f"{len(words)} words in {len(groups)} phrases, {a.style}, top {a.top}px")
     for g in groups:
         print(f"  {g[0]['s']:6.2f}s  {join(g)}")
