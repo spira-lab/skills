@@ -14,7 +14,7 @@ file, a URL or a path), converted to vo.mp3 as it is: nothing cut or retimed.
 The recording is the script, so its transcript is written to script.txt
 when the video has no script yet. Needs openai-whisper and ffmpeg.
 """
-import json, os, shutil, subprocess, sys, pathlib, tempfile
+import json, os, re, shutil, subprocess, sys, pathlib, tempfile
 
 # Scratch files stay in the working directory's tmp/ (the scripts run from it), never the system temp folder.
 tempfile.tempdir = os.path.abspath("tmp"); os.makedirs(tempfile.tempdir, exist_ok=True)
@@ -25,7 +25,9 @@ if not args:
     sys.exit(__doc__)
 src = pathlib.Path(args[0]).resolve(); out_dir = src.parent
 if "--from" in args:
-    clips = [(out_dir / c).resolve() for c in args[args.index("--from") + 1:]]
+    # Relative to the VO's folder; a path that only exists from the working directory is taken from there.
+    clips = [(out_dir / c).resolve() if (out_dir / c).exists() or not pathlib.Path(c).exists() else pathlib.Path(c).resolve()
+             for c in args[args.index("--from") + 1:]]
     missing = [str(c) for c in clips if not c.exists()]
     if not clips or missing:
         sys.exit(f"make-timings: clips not found: {missing or 'none given'}")
@@ -59,24 +61,37 @@ if "--recording" in args:
     print(f"vo.mp3 built from the recording {recording}")
 whisper = shutil.which("whisper")
 cmd = [whisper] if whisper else [sys.executable, "-m", "whisper"]
+script = out_dir / "script.txt"
+hint = []
+if not recording and script.exists():
+    # The script as Whisper's prompt: its own words and, for Chinese, Simplified characters.
+    text = " ".join(script.read_text(encoding="utf-8").split())[:200]
+    if text:
+        hint = ["--initial_prompt", text]
+        if len(re.findall(r"[一-鿿]", text)) * 2 > len(text.replace(" ", "")):
+            hint += ["--language", "zh"]
 try:
     subprocess.run(cmd + [str(src), "--model", "small",
                           "--word_timestamps", "True", "--output_format", "json",
-                          "--output_dir", str(out_dir), "--verbose", "False"], check=True)
+                          "--output_dir", str(out_dir), "--verbose", "False"] + hint, check=True)
 except (FileNotFoundError, subprocess.CalledProcessError) as e:
     sys.exit(f"whisper not available ({e}). Install with: pip install openai-whisper")
 
-d = json.load(open(out_dir / (src.stem + ".json")))
+d = json.load(open(out_dir / (src.stem + ".json"), encoding="utf-8"))
 words, segs = [], []
 for s in d["segments"]:
     segs.append({"start": round(s["start"], 2), "end": round(s["end"], 2), "text": s["text"].strip()})
     for w in s.get("words", []):
         words.append({"w": w["word"].strip(), "s": round(w["start"], 2), "e": round(w["end"], 2)})
+# Whisper can pad the tail with zero-length words past the audio; they would stretch data-duration.
+while words and (words[-1]["e"] - words[-1]["s"] <= 0.01 or not words[-1]["w"]):
+    words.pop()
+if not words:
+    sys.exit("whisper found no words in the audio")
 json.dump({"source": src.name, "duration": round(words[-1]["e"], 2), "segments": segs, "words": words},
-          open(out_dir / "timings.json", "w"), indent=1)
-script = out_dir / "script.txt"
-if recording and not (script.exists() and script.read_text().strip()):
-    script.write_text(" ".join(s["text"] for s in segs) + "\n")
+          open(out_dir / "timings.json", "w", encoding="utf-8"), indent=1)
+if recording and not (script.exists() and script.read_text(encoding="utf-8").strip()):
+    script.write_text(" ".join(s["text"] for s in segs) + "\n", encoding="utf-8")
     print(f"script.txt written from the recording's transcript")
 (out_dir / (src.stem + ".json")).unlink()
 print(f"{len(words)} words, {len(segs)} segments -> {out_dir/'timings.json'}")

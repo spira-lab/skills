@@ -7,6 +7,12 @@
 #   fallback 4.0-5.2 SPS  (only when no grouping lands in the target)
 #   ceiling  5.2 SPS      (never exceeded; above this Omni cuts lines off or rewrites them)
 # Chunks under 4.0 are allowed only as a last resort and are flagged (silence risk).
+# Chinese/Japanese/Korean: one character is one syllable, and the bands are lower
+# (target 3.8-4.4, fallback 3.4-4.6, ceiling 4.6): at 5.1 Omni dropped a whole last line.
+# Each sentence end inside a clip is a short pause (PAUSE s) that is not speech, so the
+# rate a chunk is judged by is syllables / (clip - PAUSE * sentence ends inside it).
+# Without it 38 syllables in 8 s read as 4.75/s on paper, really ~5.3/s, and the last
+# sentence was cut off.
 #   --model omni      gemini-omni-flash-1.2 clips of 4/6/8/10 s (the default and only model)
 #
 # Syllables are counted by rules built into this file: no dictionary, no installs,
@@ -21,12 +27,14 @@ from functools import lru_cache
 TARGET = (4.7, 5.0)
 FALLBACK = (4.0, 5.2)
 CEILING = 5.2
+CJK_BANDS = ((3.8, 4.4), (3.4, 4.6), 4.6)
+PAUSE = 0.4  # seconds of silence at each sentence end inside a clip
+CJK = '぀-ヿ㐀-鿿가-힯'
 # Base Spira credits per clip at 1080p: 5.5 per second (spira ai models get <id>, 2026-12-10).
 MODELS = {
     'omni': {4: 22, 6: 33, 8: 44, 10: 55},                  # gemini-omni-flash-1.2
 }
 CLIPS = MODELS['omni']
-MID = sum(TARGET) / 2
 
 ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
 TENS = 'twenty thirty forty fifty sixty seventy eighty ninety'.split()
@@ -51,7 +59,7 @@ def spoken(text):
     return re.sub(r'\d+', lambda m: number_words(int(m.group())), text)
 
 def sentences(text):
-    found = re.findall(r'[^.!?]+[.!?]+', text)
+    found = re.findall(r'[^.!?。！？]+[.!?。！？]+[”」』）]?', text)
     rest = text[sum(len(f) for f in found):].strip()  # a last sentence with no full stop
     return [s.strip() for s in found + ([rest] if rest else []) if s.strip()]
 
@@ -59,13 +67,20 @@ def units(text):
     """(piece, ends_sentence): each sentence, split again after , ; : and dashes."""
     out = []
     for sent in sentences(text):
-        parts = [x for x in re.split(r'(?<=[,;:\u2014])\s+|\s+(?=[\u2014-]\s)', sent) if x.strip()]
+        parts = [x for x in re.split(r'(?<=[,;:\u2014])\s+|\s+(?=[\u2014-]\s)|(?<=[\uff0c\uff1b\uff1a\u3001])\s*|(?<=\u2014\u2014)\s*', sent) if x.strip()]
         for k, part in enumerate(parts):
             out.append((part.strip(), k == len(parts) - 1))
     return out
 
 def words(s):
-    return re.findall(r"[A-Za-z0-9'’]+", spoken(s).replace('-', ' '))
+    return re.findall(rf"[{CJK}]|[A-Za-z0-9'’]+", spoken(s).replace('-', ' '))
+
+def is_cjk(text):
+    tokens = words(text)
+    return bool(tokens) and sum(bool(re.fullmatch(f'[{CJK}]', t)) for t in tokens) * 2 > len(tokens)
+
+def join(pieces):
+    return ''.join(pieces) if is_cjk(''.join(pieces)) else ' '.join(pieces)
 
 # Words the rules get wrong. Add brand names and odd words here as they come up.
 EXCEPTIONS = {
@@ -95,6 +110,8 @@ def rule_syllables(word):
     return max(1, n)
 
 def syllables(word, overrides):
+    if re.fullmatch(f'[{CJK}]', word):
+        return 1
     w = word.lower().replace('’', "'")
     if w in overrides:
         return overrides[w]
@@ -107,12 +124,13 @@ def syllables(word, overrides):
         return sum(sum(3 if c == 'W' else 1 for c in p) if p.isupper() else rule_syllables(p) for p in parts)
     return rule_syllables(w)
 
-def band(sps):
-    if TARGET[0] <= sps <= TARGET[1]:
+def band(sps, bands=(TARGET, FALLBACK, CEILING)):
+    target, fallback, _ = bands
+    if target[0] <= sps <= target[1]:
         return 'target'
-    if FALLBACK[0] <= sps <= FALLBACK[1]:
+    if fallback[0] <= sps <= fallback[1]:
         return 'fallback'
-    return 'slow'  # under 4.0; over the ceiling is never chosen
+    return 'slow'  # under the fallback floor; over the ceiling is never chosen
 
 PENALTY = {'target': 0, 'fallback': 1, 'slow': 5}
 
@@ -123,10 +141,19 @@ def plan(text, overrides=None):
     sents = [u for u, _ in pieces]
     ends = [e for _, e in pieces]
     n_syl = [sum(syllables(w, overrides) for w in words(s)) for s in sents]
+    bands = CJK_BANDS if is_cjk(text) else (TARGET, FALLBACK, CEILING)
+    ceiling, mid = bands[2], sum(bands[0]) / 2
 
-    def options(total):
+    def breaks_in(i, j):
+        # sentence ends inside the clip (the last unit's end is the clip's end, not a pause inside it)
+        return sum(1 for k in range(i, j - 1) if ends[k])
+
+    def rate(total, d, breaks):
+        return total / (d - PAUSE * breaks)
+
+    def options(total, breaks):
         # every clip that keeps the chunk at or under the ceiling
-        return [d for d in sorted(CLIPS) if total / d <= CEILING]
+        return [d for d in sorted(CLIPS) if d - PAUSE * breaks > 0 and rate(total, d, breaks) <= ceiling]
 
     @lru_cache(None)
     def best(i):
@@ -136,29 +163,31 @@ def plan(text, overrides=None):
         out = None
         for j in range(i + 1, len(sents) + 1):
             total = sum(n_syl[i:j])
-            opts = options(total)
+            breaks = breaks_in(i, j)
+            opts = options(total, breaks)
             if not opts:
                 break  # adding more sentences only makes it denser
             rest_score, rest = best(j)
             for d in opts:
-                sps = total / d
-                score = (rest_score[0] + PENALTY[band(sps)],
+                sps = rate(total, d, breaks)
+                score = (rest_score[0] + PENALTY[band(sps, bands)],
                          rest_score[1] + (0 if ends[j - 1] else 1),
                          rest_score[2] + CLIPS[d],
-                         rest_score[3] + abs(sps - MID))
+                         rest_score[3] + abs(sps - mid))
                 cand = (score, ((i, j, d),) + rest)
                 if out is None or cand[0] < out[0]:
                     out = cand
         if out is None:
-            raise SystemExit(f'"{sents[i][:60]}" alone is over {CEILING * max(CLIPS):.0f} syllables with no comma to break at; split it')
+            raise SystemExit(f'"{sents[i][:60]}" alone is over {ceiling * max(CLIPS):.0f} syllables with no comma to break at; split it')
         return out
 
     (_, _, cost, _), chunks = best(0)
     res = []
     for i, j, d in chunks:
-        t = ' '.join(sents[i:j]); s = sum(n_syl[i:j]); w = len(words(t))
-        res.append({'text': t, 'duration': d, 'syllables': s, 'sps': round(s / d, 2),
-                    'band': band(s / d), 'words': w, 'wps': round(w / d, 2)})
+        t = join(sents[i:j]); s = sum(n_syl[i:j]); w = len(words(t))
+        sps = rate(s, d, breaks_in(i, j))
+        res.append({'text': t, 'duration': d, 'syllables': s, 'sps': round(sps, 2),
+                    'band': band(sps, bands), 'words': w, 'wps': round(w / d, 2)})
     return cost, res
 
 if __name__ == '__main__':
@@ -173,13 +202,16 @@ if __name__ == '__main__':
     sys.argv = [sys.argv[0]] + args
     src = sys.argv[1]
     if src.endswith('.json'):
-        cfg = json.load(open(src))
-        cost, res = plan(cfg['text'], cfg.get('syllables'))
+        cfg = json.load(open(src, encoding='utf-8'))
+        text = cfg['text']
+        cost, res = plan(text, cfg.get('syllables'))
     else:
-        cost, res = plan(open(src).read())
+        text = open(src, encoding='utf-8').read()
+        cost, res = plan(text)
+    floor = (CJK_BANDS if is_cjk(text) else (TARGET, FALLBACK, CEILING))[1][0]
     for k, c in enumerate(res, 1):
-        flag = {'target': '', 'fallback': '  [fallback]', 'slow': '  [UNDER 4.0: silence risk]'}[c['band']]
+        flag = {'target': '', 'fallback': '  [fallback]', 'slow': f'  [UNDER {floor}: silence risk]'}[c['band']]
         print(f"chunk {k}: {c['duration']} s | {c['syllables']} syl ({c['sps']}/s){flag} | {c['words']} words ({c['wps']}/s) | {c['text']}")
     print(f'total {sum(c["duration"] for c in res)} s, {cost} credits (listed)')
     if len(sys.argv) > 2:
-        json.dump(res, open(sys.argv[2], 'w'), indent=1)
+        json.dump(res, open(sys.argv[2], 'w', encoding='utf-8'), indent=1, ensure_ascii=False)

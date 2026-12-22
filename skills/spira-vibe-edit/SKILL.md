@@ -45,7 +45,7 @@ Run the spira-maxima preflight once (`<cm>/SKILL.md` section 1, with
 `<ws>` = `<root>`; its render dependency lives in `<root>/.maxima-runtime/`)
 and keep any `PYTHON=…` / `CHROME_PATH=…` it needed for every audit and render.
 Then `spira help editor` must list `--agent` and `--dir`, and
-`spira help skill` must list `read`; IF either says
+`spira help skill read` must print `Command: spira skill read`; IF either says
 `Unknown command reference`, or `--dir` is missing, the installed
 CLI predates this skill: stop and ask the user to update it
 (`npm install -g @spira-lab/cli`).

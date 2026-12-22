@@ -18,6 +18,8 @@ Cuts a long talking video into short clips. The run is paid in two parts: the an
 
 Run `spira auth whoami`. If it fails, ask the user to run `spira auth login` (install the CLI first with `npm install -g @spira-lab/cli` when `spira` is missing). Add `--json` to every command whose answer you need to read.
 
+This skill needs CLI 0.0.44 or later: older versions drop the input of the steps below (`spira tools ai-clips estimate` and the rest), so every step is refused as missing fields. Check it with the CLI's `--version` flag; if it is lower, ask the user to run `npm install -g @spira-lab/cli@latest`.
+
 Keep each step’s request in `spira/spira-ai-clips/<step>.json` (create the folder in the current directory) and pass it as `--input @spira/spira-ai-clips/<step>.json`. Simple values can use `--set field=value` instead, once per field.
 
 ## Steps
@@ -25,7 +27,7 @@ Keep each step’s request in `spira/spira-ai-clips/<step>.json` (create the fol
 1. **Source video** (10 seconds to 2 hours, up to 500 MB).
    - A link (YouTube, TikTok, Instagram, X, Facebook…): `spira tools ai-clips source --set url=<link> --json`. It returns `video.videoUrl`, `video.durationSeconds` and `video.sizeMB`.
    - A local file: `spira assets upload <file> --json`, then `spira tools probe <url> --json` for its length and size.
-2. **Price the analysis.** `spira tools ai-clips estimate --input @spira/spira-ai-clips/estimate.json --json` with `durationSeconds` (from step 1), `targetDurationSeconds`, and `addCaptions` / `withHook` when the user wants them. Show the user `estimatedCredits` and whether their balance covers them (`sufficient`).
+2. **Price the analysis.** `spira tools ai-clips estimate --input @spira/spira-ai-clips/estimate.json --json` with `durationSeconds` (from step 1), `targetDurationSeconds`, and `addCaptions` / `withHook` / `reframing` when they apply. `reframing` is set when the clips' shape differs from the source's; it does not move the price, it only tells you in `assumptions.finishing` why a finishing pass runs. Show the user `estimatedCredits` and whether their balance covers them (`sufficient`).
 3. **Start, only after the user explicitly agrees to that price**, once: `spira tools ai-clips submit --input @spira/spira-ai-clips/submit.json --json` with the fields below. It returns a flowId.
 4. **Wait for the analysis.** Run `spira tools status <flowId> --wait --json` with the returned flowId. It blocks until the run stops at DRAFT for the user's decision (or FAILED), then prints it. If it ends with TIMEOUT, run it again with the same flowId; `spira tools status <flowId>` reads the current state without waiting.
 5. **Let the user choose.** `spira tools ai-clips plan --set flowId=<flowId> --json` lists the `scenes` (subjects, with index and summary), the `plannedClips`, and `approveCredits` with `sufficient`. Show the user the subjects and the price of making the clips, and ask which subjects to keep.
@@ -50,7 +52,7 @@ Keep each step’s request in `spira/spira-ai-clips/<step>.json` (create the fol
 | `withHook` | no | An opening hook on each clip. Must match the estimate. |
 | `speechLanguage` | no | Language spoken in the source (`auto`, `en`, `es`, `zh`…); default auto. |
 | `momentsPrompt` | no | What to look for, up to 500 characters (“the moments about pricing”). |
-| `editingStyle` | no | How the cut is paced; leave it out to let it choose. |
+| `editingStyle` | no | A hint to the cut model, not a visual filter: `film`, `geometric_gradient`, `glitch`, `glitter_gradient` or `paper`. The names are legacy and nothing renders them; leave it out to let the model choose. |
 
 Leave optional fields out unless the user asks for them. Draft the whole request from the conversation and ask for anything still missing in one message.
 

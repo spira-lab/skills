@@ -64,19 +64,26 @@ const ed = readEditable(htmlPath);
   const deletable = path.join(dir, 'materials', ed.name, 'deletable');
   fs.mkdirSync(deletable, { recursive: true });
   const sheet = path.join(deletable, 'audit-sheet.jpg');
-  // A few frames come out large enough to read detail; more are tiled small.
-  const big = shots.length <= 4;
-  const cols = Math.min(shots.length, big ? 4 : 6), rows = Math.ceil(shots.length / cols);
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', '1', '-i', path.join(tmp, '%03d.jpg'),
-    '-vf', `scale=${big ? '540:960' : '270:480'},tile=${cols}x${rows}`, '-frames:v', '1', sheet]);
-  fs.rmSync(tmp, { recursive: true, force: true });
+  try {
+    if (shots.length === 0) {
+      problems.push(at ? `no frame captured near ${at.map(a => (a / 1000).toFixed(1) + 's').join(', ')}; check --at is inside the video` : 'no frame captured; check data-duration on the stage');
+    } else {
+      // A few frames come out large enough to read detail; more are tiled small.
+      const big = shots.length <= 4;
+      const cols = Math.min(shots.length, big ? 4 : 6), rows = Math.ceil(shots.length / cols);
+      execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', '1', '-i', path.join(tmp, '%03d.jpg'),
+        '-vf', `scale=${big ? '540:960' : '270:480'},tile=${cols}x${rows}`, '-frames:v', '1', sheet]);
+    }
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
 
   errors.forEach(e => problems.push(`console: ${e}`));
   if (stuck) problems.push(`${stuck} video seeks timed out`);
   console.log(`scenes: ${scenes.map(s => `${s.id}@${(s.start / 1000).toFixed(2)}s`).join(' ') || 'none (.scene[id] marks one)'}`);
   if (!portrait) console.log('stage is not 9:16: safe-zone checks skipped; keep key elements clear of the edges by eye');
   if (at) console.log(`checked: within 0.5 s of ${at.map(a => (a / 1000).toFixed(1) + 's').join(', ')} only; run without --at for the whole video`);
-  console.log(`sheet: ${sheet} (${shots.map(s => (s.t / 1000).toFixed(1) + 's').join(' ')})`);
+  if (shots.length) console.log(`sheet: ${sheet} (${shots.map(s => (s.t / 1000).toFixed(1) + 's').join(' ')})`);
   console.log(problems.length ? problems.join('\n') : 'audit clean');
   process.exit(0);
 })().catch(e => { console.error(e); process.exit(1); });
