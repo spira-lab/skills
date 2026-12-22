@@ -22,6 +22,7 @@ npx skills add spira-lab/skills --skill spira-maxima -a claude-code
 | --- | --- |
 | `spira-maxima` | Turns a script, brief or idea into a finished 9:16 short video. Generation runs through the `spira` CLI; stage, audit and render run locally in Chrome. |
 | `spira-vibe-edit` | Opens the Spira local editor on a spira-maxima video, applies each browser comment to the video's editable and re-renders locally. Needs `spira-maxima`. |
+| `spira-video-editor` | Opens a video (a local file or a finished Spira agent job) in the Spira local editor, takes the user's browser comments and makes those edits on this machine. |
 | `spira-asset-generator` | Makes one image or video with a model the user picks from the Asset Generator. |
 | `spira-text-to-speech` | A voice-over read from a script in the voice the user picks. |
 | `spira-translate-video` | A video re-voiced in another language, keeping the original footage. |
@@ -45,11 +46,11 @@ npx skills add spira-lab/skills --skill spira-maxima -a claude-code
 | `spira-social` | Drafts, publishes and manages posts on the user's connected social accounts (X, TikTok, LinkedIn and more), asking before anything goes public. |
 | `spira-media-downloader` | Downloads a TikTok, YouTube, Instagram, X or Facebook video, or its cover image. |
 
-Every skill except `spira-maxima` and `spira-vibe-edit` drives Spira's hosted
+Every skill except `spira-maxima`, `spira-vibe-edit` and `spira-video-editor` drives Spira's hosted
 tools through the `spira` CLI: the agent quotes the run, waits for the user to
-accept the cost, then creates it and waits for the result. Those two work in
+accept the cost, then creates it and waits for the result. Those three work in
 `./spira/<skill>/` inside the folder you run them from (`spira/spira-maxima/`,
-`spira/spira-vibe-edit/`); their videos, editor data and scratch files all stay
+`spira/spira-vibe-edit/`, `spira/spira-video-editor/`); their videos, editor data and scratch files all stay
 there; nothing is written to the system temp folder or your home directory.
 
 ## Requirements
