@@ -6,6 +6,8 @@ description: |
   NOT for: generating or editing image content with AI (use spira-asset-generator or spira-edit-image), removing a background (use spira-bg-removal), enlarging an image or raising its resolution (use spira-upscale), or another Spira tool (each has its own spira-* skill).
 argument-hint: "[the image file or link, and what to do to it]"
 allowed-tools: Bash, Read
+license: MIT
+metadata: {"author": "spira-lab", "version": "1.0.0", "homepage": "https://spira.ai", "openclaw": {"homepage": "https://spira.ai", "requires": {"bins": ["spira"]}, "install": [{"id": "npm", "kind": "node", "package": "@spira-lab/cli", "bins": ["spira"], "label": "Install the Spira CLI (npm)"}]} }
 ---
 
 # Image Tools

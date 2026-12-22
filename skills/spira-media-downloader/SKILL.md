@@ -6,6 +6,8 @@ description: |
   NOT for: fetching a video to feed another Spira tool (that tool’s skill does it), or another Spira tool (each has its own spira-* skill).
 argument-hint: "[the video link, and the quality if the user has one in mind]"
 allowed-tools: Bash, Read
+license: MIT
+metadata: {"author": "spira-lab", "version": "1.0.0", "homepage": "https://spira.ai", "openclaw": {"homepage": "https://spira.ai", "requires": {"bins": ["spira"]}, "install": [{"id": "npm", "kind": "node", "package": "@spira-lab/cli", "bins": ["spira"], "label": "Install the Spira CLI (npm)"}]} }
 ---
 
 # Media Downloader

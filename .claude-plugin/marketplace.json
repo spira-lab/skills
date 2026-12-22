@@ -1,0 +1,48 @@
+{
+  "name": "spira-lab",
+  "owner": {
+    "name": "spira-lab",
+    "url": "https://spira.ai"
+  },
+  "metadata": {
+    "description": "Spira AI video and creative skills, driven by the Spira CLI.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "spira-skills",
+      "source": "./",
+      "description": "Create AI avatars, short videos, ads, music, images and edits with Spira from your coding agent.",
+      "homepage": "https://spira.ai",
+      "license": "MIT",
+      "strict": false,
+      "skills": [
+        "./skills/spira-ai-avatar",
+        "./skills/spira-ai-clips",
+        "./skills/spira-ai-podcast",
+        "./skills/spira-ai-shorts",
+        "./skills/spira-asset-generator",
+        "./skills/spira-bg-removal",
+        "./skills/spira-edit-image",
+        "./skills/spira-image-tools",
+        "./skills/spira-lip-sync",
+        "./skills/spira-maxima",
+        "./skills/spira-media-downloader",
+        "./skills/spira-pov-video",
+        "./skills/spira-restyle-video",
+        "./skills/spira-slideshow",
+        "./skills/spira-social",
+        "./skills/spira-text-to-speech",
+        "./skills/spira-text-to-video",
+        "./skills/spira-topic-video",
+        "./skills/spira-translate-video",
+        "./skills/spira-upscale",
+        "./skills/spira-url-to-video",
+        "./skills/spira-vibe-edit",
+        "./skills/spira-video-cloner",
+        "./skills/spira-video-editor",
+        "./skills/spira-video-variations"
+      ]
+    }
+  ]
+}

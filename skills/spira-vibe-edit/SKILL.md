@@ -6,6 +6,8 @@ description: |
   NOT for: making a new video (use spira-maxima); a plain video file with no spira-maxima editable beside it (use spira-video-editor).
 argument-hint: "[spira/spira-maxima/renders/<video>.mp4 or the video name]"
 allowed-tools: Bash, Read, Write, Edit
+license: MIT
+metadata: {"author": "spira-lab", "version": "1.0.0", "homepage": "https://spira.ai", "openclaw": {"homepage": "https://spira.ai", "requires": {"bins": ["spira"]}, "install": [{"id": "npm", "kind": "node", "package": "@spira-lab/cli", "bins": ["spira"], "label": "Install the Spira CLI (npm)"}]} }
 ---
 
 # Spira Vibe Edit
