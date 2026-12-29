@@ -1,0 +1,44 @@
+{
+  "name": "spira",
+  "version": "1.0.0",
+  "description": "Create AI avatars, short videos, ads, music, images and edits with Spira from your coding agent.",
+  "author": {
+    "name": "Spira",
+    "url": "https://spira.ai"
+  },
+  "homepage": "https://spira.ai",
+  "repository": "https://github.com/spira-lab/skills",
+  "license": "MIT",
+  "keywords": [
+    "spira",
+    "video",
+    "image",
+    "voice",
+    "social-media",
+    "ai",
+    "content"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Spira",
+    "shortDescription": "AI video, image and voice-over creation",
+    "longDescription": "Create AI avatars, short videos, ads, music, images and edits with Spira from your coding agent, then publish them to X, TikTok, LinkedIn, YouTube and Instagram.",
+    "developerName": "Spira",
+    "category": "Creativity",
+    "capabilities": [
+      "Create AI video",
+      "Generate images",
+      "Create voice-overs",
+      "Publish to social accounts"
+    ],
+    "defaultPrompt": [
+      "Make a 30-second talking-head video from this script",
+      "Generate an image and upscale it",
+      "Draft a post and publish it to TikTok"
+    ],
+    "websiteURL": "https://spira.ai",
+    "supportURL": "https://spira.ai",
+    "privacyPolicyURL": "https://spira.ai/privacy",
+    "termsOfServiceURL": "https://spira.ai/terms"
+  }
+}
