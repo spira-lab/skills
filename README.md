@@ -1,6 +1,6 @@
 # Spira Lab skills
 
-Agent skills for making and editing short videos with [Spira](https://github.com/spira-lab).
+Agent skills for making and editing short videos with [Spira](https://spira.ai/go/skills-repo).
 
 [![skills.sh](https://skills.sh/b/spira-lab/skills)](https://skills.sh/spira-lab/skills)
 
@@ -34,7 +34,7 @@ Or add the whole set as a Claude Code plugin:
 | `spira-text-to-speech` | A voice-over read from a script in the voice the user picks. |
 | `spira-translate-video` | A video re-voiced in another language, keeping the original footage. |
 | `spira-ai-shorts` | A narrated short video illustrated scene by scene from a script, in the visual style the user picks. |
-| `spira-slideshow` | A deck of social slides — a hook slide plus content slides — written and rendered as images from one brief. |
+| `spira-slideshow` | A deck of social slides — a hook slide plus content slides — written and rendered as static images from one brief. Images only, not a video: for a finished video use `spira-ai-shorts` or `spira-topic-video`. |
 | `spira-topic-video` | A narrated short video: a script read aloud with captions over a looping background clip, in a chosen template. |
 | `spira-pov-video` | A 30-second first-person video generated from one topic, with an on-screen opening line. |
 | `spira-ai-avatar` | A talking-presenter video: a ready-made presenter or the user's own photo speaks the user's script or lip-syncs to their recording. |
@@ -42,8 +42,8 @@ Or add the whole set as a Claude Code plugin:
 | `spira-restyle-video` | The same video redrawn in a chosen visual look, keeping its motion and timing. |
 | `spira-video-variations` | Several visually distinct edits of one video, each a separate file, for posting the same clip more than once. |
 | `spira-video-cloner` | Recreates a short reference video with the user's own presenter and product, or swaps the product, person or background in it. |
-| `spira-ai-clips` | Cuts a long talking video into short clips, with the user choosing the subjects half-way. |
 | `spira-url-to-video` | A product ad video from a product page link, with a presenter or as a voice-over over product stills. |
+| `spira-long-to-shorts` | Cuts one long video (a link or an upload) into several vertical shorts by recipe, with no plan to approve. |
 | `spira-text-to-video` | Turns a written prompt into a video clip. |
 | `spira-lip-sync` | Makes a photo of a person speak a script or lip-sync to a recording. |
 | `spira-bg-removal` | Cuts the subject out of an image (transparent PNG) or removes the background from a video and replaces it with a colour or transparency. |

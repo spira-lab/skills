@@ -18,7 +18,6 @@
       "strict": false,
       "skills": [
         "./skills/spira-ai-avatar",
-        "./skills/spira-ai-clips",
         "./skills/spira-ai-podcast",
         "./skills/spira-ai-shorts",
         "./skills/spira-asset-generator",
@@ -26,6 +25,7 @@
         "./skills/spira-edit-image",
         "./skills/spira-image-tools",
         "./skills/spira-lip-sync",
+        "./skills/spira-long-to-shorts",
         "./skills/spira-maxima",
         "./skills/spira-media-downloader",
         "./skills/spira-pov-video",
