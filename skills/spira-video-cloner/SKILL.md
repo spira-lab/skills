@@ -7,7 +7,7 @@ description: |
 argument-hint: "[the reference video link or file, and what to put in it]"
 allowed-tools: Bash, Read, Write
 license: MIT
-metadata: {"author": "spira-lab", "version": "1.0.0", "homepage": "https://spira.ai", "openclaw": {"homepage": "https://spira.ai", "requires": {"bins": ["spira"]}, "install": [{"id": "npm", "kind": "node", "package": "@spira-lab/cli", "bins": ["spira"], "label": "Install the Spira CLI (npm)"}]} }
+metadata: {"author": "spira-lab", "version": "1.0.0", "homepage": "https://spira.ai/go/skills-homepage", "openclaw": {"homepage": "https://spira.ai/go/skills-homepage", "requires": {"bins": ["spira"]}, "install": [{"id": "npm", "kind": "node", "package": "@spira-lab/cli", "bins": ["spira"], "label": "Install the Spira CLI (npm)"}]} }
 ---
 
 # Re-skit
@@ -82,6 +82,6 @@ replace and replace-model need at least one of `productImageUrl`, `personImageUr
 | Omni | — | `gemini-omni-1.2-720p` | `gemini-omni-1.2-1080p` | 15 s |
 | Kling | — | `kling-4.0-720p` | `kling-4.0-1080p` | 30 s |
 
-Only Wan renders at the chosen `aspectRatio`; Seedance keeps the reference’s frame, and Omni and Kling render at the reference’s shape. Each model takes a reference up to its own length; the estimate refuses one that is too long, so offer a shorter part or another model.
+Only Wan renders at the chosen `aspectRatio`; Seedance keeps the reference’s frame, and Omni and Kling render at the reference’s shape. Each model takes a reference up to its own length; the estimate refuses one that is too long, so offer a shorter part or another model. Only documented frame-rate ranges are enforced: Seedance takes 24–60 fps and Wan at least 16 fps (Omni and Kling publish none); a source outside its model’s range is refused at the estimate as `SOURCE_FPS_UNSUPPORTED`, naming the models that take it.
 
 Runs started here also appear in Re-skit’s History on the Spira web app.

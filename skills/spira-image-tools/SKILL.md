@@ -7,7 +7,7 @@ description: |
 argument-hint: "[the image file or link, and what to do to it]"
 allowed-tools: Bash, Read
 license: MIT
-metadata: {"author": "spira-lab", "version": "1.0.0", "homepage": "https://spira.ai", "openclaw": {"homepage": "https://spira.ai", "requires": {"bins": ["spira"]}, "install": [{"id": "npm", "kind": "node", "package": "@spira-lab/cli", "bins": ["spira"], "label": "Install the Spira CLI (npm)"}]} }
+metadata: {"author": "spira-lab", "version": "1.0.0", "homepage": "https://spira.ai/go/skills-homepage", "openclaw": {"homepage": "https://spira.ai/go/skills-homepage", "requires": {"bins": ["spira"]}, "install": [{"id": "npm", "kind": "node", "package": "@spira-lab/cli", "bins": ["spira"], "label": "Install the Spira CLI (npm)"}]} }
 ---
 
 # Image Tools

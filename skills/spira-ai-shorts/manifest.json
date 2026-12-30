@@ -1,7 +1,7 @@
 {
   "name": "spira-ai-shorts",
   "version": "1.0.0",
-  "description": "AI Shorts on Spira through the spira CLI: A narrated short video illustrated scene by scene from a script, in the visual style the user picks.",
+  "description": "AI Shorts on Spira through the spira CLI: A narrated short video illustrated scene by scene from a script, in the visual style the user picks. It is one-shot: estimate, the user confirms the price, then create; there is no draft or approval stage.",
   "entry": "SKILL.md",
   "workspaceDir": "spira/spira-ai-shorts",
   "requires": {

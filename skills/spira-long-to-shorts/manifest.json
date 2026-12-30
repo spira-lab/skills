@@ -1,0 +1,22 @@
+{
+  "name": "spira-long-to-shorts",
+  "version": "1.0.0",
+  "description": "Long to Shorts on Spira through the spira CLI: cut one long video (a link or an upload) into several vertical shorts by recipe, with no plan to approve.",
+  "entry": "SKILL.md",
+  "workspaceDir": "spira/spira-long-to-shorts",
+  "requires": {
+    "cli": [
+      {
+        "name": "spira",
+        "check": "spira auth whoami && spira help tools long-to-shorts",
+        "install": "npm install -g @spira-lab/cli && spira auth login",
+        "note": "CLI 0.0.52 or later (the first release with `spira tools long-to-shorts`)"
+      }
+    ]
+  },
+  "tags": [
+    "spira",
+    "tools",
+    "long-to-shorts"
+  ]
+}

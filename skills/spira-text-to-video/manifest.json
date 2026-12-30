@@ -1,7 +1,7 @@
 {
   "name": "spira-text-to-video",
   "version": "1.0.0",
-  "description": "Prompt to Video on Spira through the spira CLI: Turns a written prompt into a video clip.",
+  "description": "Prompt to Video on Spira through the spira CLI: Turns a written prompt into a video clip. It takes no image input: for image-to-video or first/last-frame video, use generate with the image as referenceImageUrls.",
   "entry": "SKILL.md",
   "workspaceDir": "spira/spira-text-to-video",
   "requires": {

@@ -1,7 +1,7 @@
 {
   "name": "spira-topic-video",
   "version": "1.0.0",
-  "description": "Topic to Video on Spira through the spira CLI: A narrated short video: a script read aloud with captions over a looping background clip, in a chosen template.",
+  "description": "Topic to Video on Spira through the spira CLI: A narrated short video: a script read aloud with captions over a looping background clip or the user's own video, in a chosen template.",
   "entry": "SKILL.md",
   "workspaceDir": "spira/spira-topic-video",
   "requires": {

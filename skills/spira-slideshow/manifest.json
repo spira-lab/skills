@@ -1,7 +1,7 @@
 {
   "name": "spira-slideshow",
   "version": "1.0.0",
-  "description": "Slideshow on Spira through the spira CLI: A deck of social slides — a hook slide plus content slides — written and rendered as images from one brief.",
+  "description": "Slideshow on Spira through the spira CLI: A deck of social slides — a hook slide plus content slides — written and rendered as static images from one brief. The output is images only, not a video: for a finished video use ai-shorts or topic-video.",
   "entry": "SKILL.md",
   "workspaceDir": "spira/spira-slideshow",
   "requires": {

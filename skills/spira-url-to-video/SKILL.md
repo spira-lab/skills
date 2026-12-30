@@ -7,7 +7,7 @@ description: |
 argument-hint: "[the product page link, and the kind of video]"
 allowed-tools: Bash, Read, Write
 license: MIT
-metadata: {"author": "spira-lab", "version": "1.0.0", "homepage": "https://spira.ai", "openclaw": {"homepage": "https://spira.ai", "requires": {"bins": ["spira"]}, "install": [{"id": "npm", "kind": "node", "package": "@spira-lab/cli", "bins": ["spira"], "label": "Install the Spira CLI (npm)"}]} }
+metadata: {"author": "spira-lab", "version": "1.0.0", "homepage": "https://spira.ai/go/skills-homepage", "openclaw": {"homepage": "https://spira.ai/go/skills-homepage", "requires": {"bins": ["spira"]}, "install": [{"id": "npm", "kind": "node", "package": "@spira-lab/cli", "bins": ["spira"], "label": "Install the Spira CLI (npm)"}]} }
 ---
 
 # URL to Video
@@ -43,7 +43,7 @@ Every step answers with the whole `draft`: product, settings, script options, ch
 5. **Storyboard (optional, charged).** `spira tools url-to-video storyboard --set flowId=<flowId> --json` plans the shots for the saved script. Only when the user wants it; tell them it is charged first.
 6. **Price the production.** `spira tools url-to-video estimate --set flowId=<flowId> --json`. Show the user the `credits` and whether their balance covers them (`sufficient`). If it refuses, it says what the draft still lacks; fill that and estimate again. Nothing is charged.
 7. **Produce, only after the user explicitly agrees to that price**, once: `spira tools url-to-video submit --set flowId=<flowId> --json`. Then run `spira tools status <flowId> --wait --json`: it blocks until the run finishes and then prints the result, so run it once. If it ends with TIMEOUT, run it again with the same flowId.
-8. **Results.** On COMPLETED, `spira tools url-to-video read --set flowId=<flowId> --json` lists the videos in `draft.videos`. Give the user every link and the credits charged. On FAILED, tell them the error and that they were not charged; retrying is done on URL to Video’s page in the Spira web app.
+8. **Results.** On COMPLETED, `spira tools url-to-video read --set flowId=<flowId> --json` lists the videos in `draft.videos`. Give the user every link and the credits charged. On FAILED, tell them the error and that they were not charged; retrying is done on URL to Video’s page in the Spira web app. If the answer has `made`, the run was charged for what those links show: follow its note instead.
 9. **More templates (optional).** On a COMPLETED run, price new templates with `spira tools url-to-video estimate --input @spira/spira-url-to-video/estimate.json --json` (`flowId` and the new `templateIds`), and only after the user agrees, run `spira tools url-to-video variation --input @spira/spira-url-to-video/variation.json --json` with the same fields once, then wait as in step 7.
 
 `spira tools url-to-video read --set flowId=<flowId> --json` shows the draft at any time and is free.
